@@ -10,6 +10,7 @@ mammoth==1.13.1
 Markdown==3.11.4
 psycopg2-binary==2.9.13
 PyJWT==2.15.1
+python-dotenv==1.2.4
 sqlparse==0.6.1
 tinycss2==1.5.1
 webencodings==0.6.1
