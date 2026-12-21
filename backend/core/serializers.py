@@ -1,6 +1,8 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
+from .models import Document
+from .utils import sanitize_html
 
 User = get_user_model()
 
@@ -58,3 +60,37 @@ class LoginSerializer(serializers.Serializer):
             "refresh": str(refresh),
         }
 
+class DocumentListSerializer(serializers.ModelSerializer):
+    owner = UserSerializer(read_only=True)
+    role = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Document
+        fields = ["id", "title", "owner", "role", "created_at", "updated_at"]
+
+    def get_role(self, obj):
+        request = self.context.get("request")
+        if not request or not request.user.is_authenticated:
+            return None
+        if obj.owner_id == request.user.id:
+            return "owner"
+        share = obj.shares.filter(user=request.user).first()
+        return share.role if share else None
+
+
+class DocumentDetailSerializer(DocumentListSerializer):
+    shares = serializers.SerializerMethodField()
+
+    class Meta(DocumentListSerializer.Meta):
+        fields = DocumentListSerializer.Meta.fields + ["content", "shares"]
+
+    def get_shares(self, obj):
+        request = self.context.get("request")
+        if request and obj.owner_id == request.user.id:
+            return DocumentShareSerializer(
+                obj.shares.select_related("user").all(), many=True
+            ).data
+        return []
+
+    def validate_content(self, value):
+        return sanitize_html(value)
