@@ -129,6 +129,6 @@ The `APITestCase` suite verifies:
 
 ## Additional Documentation
 
-* [`ARCHITECTURE.md`](./ARCHITECTURE.md) — System design, data model, security/IDOR rationale, and tradeoffs
-* [`AI_WORKFLOW.md`](./AI_WORKFLOW.md) — AI tools used, acceleration areas, bugs caught, and verification gates
-* [`SUBMISSION.md`](./SUBMISSION.md) — Deliverable manifest, live URLs, and reviewer quick-start guide
+* [`ARCHITECTURE.md`](https://docs.google.com/document/d/1dfcK8x55PSuZuSL-Yj4xAbYsU59Yw6xj/edit#heading=h.x0qmbdymfvxj) — System design, data model, security/IDOR rationale, and tradeoffs
+* [`AI_WORKFLOW.md`](https://docs.google.com/document/d/1fhvO23jNaUi-rXvW2bzXwU_GCNSeaWoT/edit#heading=h.d2esv4bjsvmp) — AI tools used, acceleration areas, bugs caught, and verification gates
+* [`SUBMISSION.md`](https://docs.google.com/document/d/1z5llmIOqlQtB83JU0pJzFLbVkF9w_bQj/edit#heading=h.ijwlr9320kqj) — Deliverable manifest, live URLs, and reviewer quick-start guide
