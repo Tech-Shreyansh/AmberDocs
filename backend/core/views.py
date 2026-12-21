@@ -2,10 +2,11 @@ import os
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.parsers import MultiPartParser, FormParser
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
+from django.contrib.auth import get_user_model
 
 from .models import Document
 
@@ -18,6 +19,15 @@ from .serializers import (
 )
 
 from .utils import convert_uploaded_file_to_html
+
+User = get_user_model()
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB
+
+def get_user_doc_role(doc: Document, user) -> str | None:
+    if doc.owner_id == user.id:
+        return "owner"
+    share = doc.shares.filter(user=user).first()
+    return share.role if share else None
 
 # ---------- AUTH VIEWS ----------
 
@@ -38,7 +48,6 @@ class RegisterView(APIView):
             status=status.HTTP_201_CREATED,
         )
 
-
 class LoginView(APIView):
     permission_classes = [AllowAny]
 
@@ -47,6 +56,26 @@ class LoginView(APIView):
         serializer.is_valid(raise_exception=True)
         return Response(serializer.validated_data, status=status.HTTP_200_OK)
     
+
+class MeView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        return Response(UserSerializer(request.user).data)
+
+class LogoutView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        refresh_token = request.data.get("refresh")
+        if refresh_token:
+            try:
+                token = RefreshToken(refresh_token)
+                token.blacklist()
+            except Exception:
+                pass
+        return Response({"detail": "Logged out."}, status=status.HTTP_200_OK)
+
 # ---------- DOCUMENT VIEWS ----------
 
 class DocumentListCreateView(APIView):
@@ -78,7 +107,6 @@ class DocumentListCreateView(APIView):
             DocumentDetailSerializer(doc, context={"request": request}).data,
             status=status.HTTP_201_CREATED,
         )
-
 
 class DocumentUploadView(APIView):
     parser_classes = [MultiPartParser, FormParser]
@@ -113,7 +141,6 @@ class DocumentUploadView(APIView):
             DocumentDetailSerializer(doc, context={"request": request}).data,
             status=status.HTTP_201_CREATED,
         )
-
 
 class DocumentDetailView(APIView):
     def get(self, request, pk):
