@@ -138,6 +138,31 @@ export default function LoginPage() {
               : "Need an account? Register"}
           </button>
         </div>
+
+        <div className="mt-6 pt-5 border-t border-[#24170D]/10">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-[#24170D]/70 mb-3">
+            <Sparkles className="h-3.5 w-3.5 text-[#C85D1A]" />
+            <span>Quick Demo Access (password: demo1234)</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => handleDemoLogin("shreyansh@demo.com")}
+              className="rounded-lg border border-[#F2B253] bg-[#FDF4E7] hover:bg-[#F2B253]/25 px-3 py-2 text-xs font-semibold text-[#24170D] transition cursor-pointer"
+            >
+              Demo: Shreyansh
+            </button>
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => handleDemoLogin("arihant@demo.com")}
+              className="rounded-lg border border-[#F2B253] bg-[#FDF4E7] hover:bg-[#F2B253]/25 px-3 py-2 text-xs font-semibold text-[#24170D] transition cursor-pointer"
+            >
+              Demo: Arihant
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

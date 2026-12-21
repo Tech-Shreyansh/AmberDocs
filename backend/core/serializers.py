@@ -1,7 +1,7 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
-from .models import Document
+from .models import Document, DocumentShare
 from .utils import sanitize_html
 
 User = get_user_model()
@@ -59,6 +59,15 @@ class LoginSerializer(serializers.Serializer):
             "access": str(refresh.access_token),
             "refresh": str(refresh),
         }
+
+
+class DocumentShareSerializer(serializers.ModelSerializer):
+    user = UserSerializer(read_only=True)
+
+    class Meta:
+        model = DocumentShare
+        fields = ["id", "user", "role", "created_at"]
+
 
 class DocumentListSerializer(serializers.ModelSerializer):
     owner = UserSerializer(read_only=True)
