@@ -71,6 +71,11 @@ export default function DocEditor({ doc }: { doc: DocItem }) {
       setWordCount(countWords(editor.getText()));
       scheduleSave(titleRef.current, editor.getHTML());
     },
+    editorProps: {
+      attributes: {
+        class: "prose max-w-none min-h-[60vh] focus:outline-none outline-none",
+      },
+    },    
   });
 
   useEffect(() => {
